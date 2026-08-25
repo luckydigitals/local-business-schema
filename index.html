@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- ── Primary SEO ──────────────────────────────────────────────────── -->
+  <title>Free Local Business Schema Generator — LocalBusiness JSON-LD Markup | Lucky Digitals</title>
+  <meta name="description" content="Free Schema.org LocalBusiness JSON-LD generator. Fill in your business details and get ready-to-paste structured data markup for Google rich results. No signup, all client-side." />
+  <meta name="keywords" content="schema generator, local business schema, LocalBusiness JSON-LD, structured data generator, rich results markup, SEO schema, JSON-LD generator, schema.org local business, Google rich snippets" />
+  <meta name="author" content="Lucky Digitals — Piyush Kumar Soni" />
+
+  <!-- Canonical — consolidates duplicate mirrors on Netlify, Vercel, GH Pages, etc. -->
+  <link rel="canonical" href="https://huggingface.co/spaces/LuckyDigitals/local-business-schema" />
+
+  <!-- ── Open Graph (Facebook / LinkedIn) ────────────────────────────── -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Lucky Digitals" />
+  <meta property="og:title" content="Free Local Business Schema Generator — Lucky Digitals" />
+  <meta property="og:description" content="Generate Schema.org LocalBusiness JSON-LD markup in seconds. Free tool for SEO consultants and local business owners." />
+  <meta property="og:url" content="https://huggingface.co/spaces/LuckyDigitals/local-business-schema" />
+  <meta property="og:image" content="https://luckydigitals.com/og-schema-generator.png" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- ── Twitter Card ────────────────────────────────────────────────── -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Free Local Business Schema Generator — Lucky Digitals" />
+  <meta name="twitter:description" content="Generate Schema.org LocalBusiness JSON-LD markup in seconds. Free, no signup." />
+  <meta name="twitter:image" content="https://luckydigitals.com/og-schema-generator.png" />
+  <meta name="twitter:creator" content="@piyushkumarsoni" />
+
+  <!-- Favicon (emoji as SVG, no external file needed) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏪</text></svg>" />
+
+  <!-- ── Meta-schema (yes, we mark up the schema tool with schema) ───── -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Local Business Schema Generator",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any (web-based)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": {
+      "@type": "Organization",
+      "name": "Lucky Digitals",
+      "url": "https://luckydigitals.com"
+    },
+    "description": "Free Schema.org LocalBusiness JSON-LD generator. Fill in business details, get ready-to-paste structured data for Google rich results.",
+    "url": "https://huggingface.co/spaces/LuckyDigitals/local-business-schema"
+  }
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="mark">🏪</span>
+      <div>
+        <h1>Local Business Schema Generator</h1>
+        <p>Free tool by
+          <a href="https://luckydigitals.com" target="_blank" rel="noopener"><strong>Lucky Digitals</strong></a>
+          — no signup, nothing stored. Runs entirely in your browser.</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="pane form-pane">
+      <h2>Business details</h2>
+
+      <div class="row">
+        <label>Schema.org type
+          <select id="business_type"></select>
+        </label>
+      </div>
+      <div class="row">
+        <label>Business name *
+          <input id="name" placeholder="e.g. Lucky Digitals" />
+        </label>
+      </div>
+      <div class="row">
+        <label>Description
+          <textarea id="description" rows="2" placeholder="1–2 sentences about the business"></textarea>
+        </label>
+      </div>
+      <div class="row two">
+        <label>Website
+          <input id="url" placeholder="luckydigitals.com" />
+        </label>
+        <label>Phone
+          <input id="phone" placeholder="+91 99843 99470" />
+        </label>
+      </div>
+      <div class="row two">
+        <label>Email
+          <input id="email" placeholder="support@luckydigitals.com" />
+        </label>
+        <label>Price range
+          <input id="price_range" placeholder="$$" />
+        </label>
+      </div>
+      <div class="row two">
+        <label>Logo URL
+          <input id="logo_url" placeholder="https://…/logo.png" />
+        </label>
+        <label>Business image URL
+          <input id="image_url" placeholder="https://…/photo.jpg" />
+        </label>
+      </div>
+
+      <h3>Address</h3>
+      <div class="row"><label>Street<input id="street" placeholder="113/166 …" /></label></div>
+      <div class="row two">
+        <label>City<input id="city" placeholder="Kanpur" /></label>
+        <label>Region / State<input id="region" placeholder="Uttar Pradesh" /></label>
+      </div>
+      <div class="row two">
+        <label>Postal code<input id="postal" placeholder="208002" /></label>
+        <label>Country code (ISO)<input id="country_code" placeholder="IN" value="IN" /></label>
+      </div>
+      <div class="row two">
+        <label>Latitude<input id="lat" placeholder="26.4822367" /></label>
+        <label>Longitude<input id="lon" placeholder="80.3172979" /></label>
+      </div>
+
+      <h3>Reviews (optional)</h3>
+      <div class="row two">
+        <label>Rating (1–5)<input id="rating" placeholder="4.5" /></label>
+        <label>Review count<input id="review_count" placeholder="37" /></label>
+      </div>
+
+      <h3>Social profiles (one URL per line)</h3>
+      <div class="row">
+        <textarea id="socials" rows="3" placeholder="https://www.facebook.com/luckydigitals&#10;https://www.instagram.com/luckydigitals"></textarea>
+      </div>
+
+      <h3>Opening hours <small>(24-hour <code>HH:MM</code>)</small></h3>
+      <div id="hours"></div>
+
+      <div class="btn-row">
+        <button id="generate" class="btn-primary" type="button">🚀 Generate Schema</button>
+        <button id="reset" class="btn-ghost" type="button">Clear form</button>
+      </div>
+    </section>
+
+    <section class="pane output-pane">
+      <h2>Output</h2>
+
+      <div class="output-block">
+        <div class="output-header">
+          <h3>Paste into <code>&lt;head&gt;</code></h3>
+          <button class="copy" data-target="script_out">Copy</button>
+        </div>
+        <pre id="script_out">Fill the form and click Generate.</pre>
+      </div>
+
+      <div class="output-block">
+        <div class="output-header">
+          <h3>Raw JSON-LD</h3>
+          <button class="copy" data-target="json_out">Copy</button>
+        </div>
+        <pre id="json_out">—</pre>
+      </div>
+
+      <div class="output-block">
+        <div class="output-header"><h3>💡 Notes &amp; tips</h3></div>
+        <pre id="notes_out">—</pre>
+      </div>
+
+      <div class="output-block info-block">
+        <h3>What to do next</h3>
+        <ol>
+          <li>Copy the <code>&lt;script&gt;</code> tag above.</li>
+          <li>Paste it inside the <code>&lt;head&gt;</code> of your homepage or location page.</li>
+          <li>Validate with the free
+            <a href="https://search.google.com/test/rich-results" target="_blank" rel="noopener">Google Rich Results Test</a>.
+          </li>
+          <li>Want a full GBP audit? Try our
+            <a href="https://addons.mozilla.org/en-US/firefox/addon/gbp-audit-ai-visibility/" target="_blank" rel="noopener">GBP Audit Firefox extension</a> —
+            it audits reviews, categories, and AI (ChatGPT / Gemini) visibility, and exports a PDF.
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <section class="pane info-section">
+    <h2>About this tool</h2>
+    <p>
+      <strong>Local Business Schema Generator</strong> is a free, open-source tool that produces
+      <a href="https://schema.org/LocalBusiness" target="_blank" rel="noopener">Schema.org LocalBusiness</a>
+      structured data (JSON-LD) — the format Google uses to power rich results like star ratings,
+      opening hours, click-to-call, and knowledge-panel details in search.
+    </p>
+    <p>
+      Writing this markup by hand is tedious and error-prone. This tool covers the entire
+      <a href="https://developers.google.com/search/docs/appearance/structured-data/local-business" target="_blank" rel="noopener">Google local-business schema spec</a>
+      including address, opening hours per weekday, geo-coordinates, rating, reviews, price range, and social profiles.
+    </p>
+    <h3>Who it's for</h3>
+    <ul>
+      <li>Local SEO consultants and agencies producing client site schema</li>
+      <li>Small business owners adding structured data to their own site</li>
+      <li>Web developers who don't want to memorize the JSON-LD spec</li>
+    </ul>
+    <h3>How it works</h3>
+    <ul>
+      <li>100% client-side — nothing you type leaves your browser.</li>
+      <li>No signup, no login, no data stored anywhere.</li>
+      <li>MIT licensed — <a href="https://github.com/piyushsoni-ai/local-business-schema" target="_blank" rel="noopener">fork it on GitHub</a>.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <div>
+      Built by
+      <a href="https://luckydigitals.com" target="_blank" rel="noopener"><strong>Lucky Digitals</strong></a>
+      · <a href="https://addons.mozilla.org/en-US/firefox/addon/gbp-audit-ai-visibility/" target="_blank" rel="noopener">GBP Audit Firefox extension</a>
+      · <a href="https://www.luckydigitals.com/contact-us/" target="_blank" rel="noopener">Contact</a>
+      · <a href="https://github.com/piyushsoni-ai/local-business-schema" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="fine">Everything runs client-side — nothing you type here is uploaded or logged.</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
